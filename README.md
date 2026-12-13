@@ -54,6 +54,8 @@ A pre-commit hook in `hooks/` automatically rebuilds and stages `dist/` and `ind
 
 `build.sh` bundles JSZip into the bookmarklet source via esbuild as a single IIFE, strips template literals and license comments for single-line output, then injects the result into `index.html` between marker comments. The `%` character is pre-encoded as `%25` in the HTML href to prevent browsers from misinterpreting JS modulo expressions as URL escape sequences.
 
+After editing the landing page, run `npm run build` and commit `sitemap.xml` with `index.html`. The build records a SHA-256 checksum of the finished page in an XML comment. It keeps the recorded `lastmod` date across identical builds and uses the UTC build date when the page, embedded bookmarklet, or canonical URL changes.
+
 Dependabot pull requests build `dist/rover-dumper.min.js`, `index.html`, and `sitemap.xml` in read-only CI. After that run succeeds, a default-branch workflow validates the Dependabot actor, same-repository npm branch, pull request file allowlist, exact head revision, and artifact contents before committing only those generated files. The write-enabled workflow never executes pull request code and explicitly dispatches CI for its generated-file commit.
 
 ## Releases

@@ -59,16 +59,14 @@ SCRIPT
 fi
 
 # Generate sitemap.xml + robots.txt from package.json homepage
-today=$(date -u +%Y-%m-%d)
-cat > sitemap.xml <<XML
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${homepage}</loc>
-    <lastmod>${today}</lastmod>
-  </url>
-</urlset>
-XML
+HOMEPAGE="$homepage" node --input-type=module <<'SCRIPT'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { renderSitemap } from './scripts/sitemap.mjs';
+
+const previous = existsSync('sitemap.xml') ? readFileSync('sitemap.xml', 'utf8') : '';
+const html = readFileSync('index.html');
+writeFileSync('sitemap.xml', renderSitemap(process.env.HOMEPAGE, html, previous));
+SCRIPT
 cat > robots.txt <<TXT
 User-agent: *
 Allow: /
