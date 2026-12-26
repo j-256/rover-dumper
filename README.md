@@ -66,6 +66,8 @@ Use `npm version` as the only release entrypoint. `npm version <major|minor|patc
 
 `npm run screenshots` captures the built bookmarklet's confirmation dialog with fabricated photo metadata and no live Rover requests. CI runs the build and tests before capture, retains the PNG as an artifact, and publishes only a changed `docs/screenshots/cover.png` after successful default-branch verification. Pull requests render without publishing. A superseded source revision cannot overwrite the newer build's cover.
 
+On pushes, CI compares the full push with its previous tip and refreshes the cover only when the rendering inputs listed in the workflow change. If the previous tip is unavailable, CI renders conservatively. Use a manual run on `main` to refresh after a dependency change.
+
 ## Cover image density
 
 The project cover is rendered at 4x pixel density while preserving its logical viewport, so enlarged previews retain more detail. Higher density does not increase the displayed text size; use zoom to inspect small labels.
